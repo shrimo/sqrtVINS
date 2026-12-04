@@ -488,12 +488,14 @@ void ROS2Visualizer::callback_pressure(
   const double temp_c = _app->get_params().height_air_temp_c;
   if (pressure_p0_ < 0.0) {
     pressure_p0_ = p;
-    if (temp_c > -100.0)
+    // braces: PRINT_INFO is a macro that ends in its own semicolon
+    if (temp_c > -100.0) {
       PRINT_INFO("[HEIGHT] the barometer's height: hypsometric at %.1f C over the "
                  "first sample (%.1f Pa)\n", temp_c, p);
-    else
+    } else {
       PRINT_INFO("[HEIGHT] the barometer's height: the standard atmosphere's over "
                  "the first sample (%.1f Pa)\n", p);
+    }
   }
   // Height above the first sample: hypsometric at the air's temperature when
   // it is given (height_air_temp_c), else the international barometric formula
