@@ -485,10 +485,22 @@ void ROS2Visualizer::callback_pressure(
   const double p = msg->fluid_pressure;
   if (!(p > 1000.0)) // not a pressure in Pa
     return;
-  if (pressure_p0_ < 0.0)
+  const double temp_c = _app->get_params().height_air_temp_c;
+  if (pressure_p0_ < 0.0) {
     pressure_p0_ = p;
-  // International barometric formula: height above the first sample
-  const double h = 44330.77 * (1.0 - std::pow(p / pressure_p0_, 0.190263));
+    if (temp_c > -100.0)
+      PRINT_INFO("[HEIGHT] the barometer's height: hypsometric at %.1f C over the "
+                 "first sample (%.1f Pa)\n", temp_c, p);
+    else
+      PRINT_INFO("[HEIGHT] the barometer's height: the standard atmosphere's over "
+                 "the first sample (%.1f Pa)\n", p);
+  }
+  // Height above the first sample: hypsometric at the air's temperature when
+  // it is given (height_air_temp_c), else the international barometric formula
+  const double h =
+      (temp_c > -100.0)
+          ? 287.05 * (temp_c + 273.15) / 9.80665 * std::log(pressure_p0_ / p)
+          : 44330.77 * (1.0 - std::pow(p / pressure_p0_, 0.190263));
   const double t = msg->header.stamp.sec + msg->header.stamp.nanosec * 1e-9;
   _app->feed_measurement_height(t, h);
 }

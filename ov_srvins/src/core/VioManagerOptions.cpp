@@ -82,6 +82,7 @@ void VioManagerOptions::print_and_load_estimator(
     parser->parse_config("height_chi2_multipler", height_chi2_multipler, false);
     parser->parse_config("height_max_dt", height_max_dt, false);
     parser->parse_config("height_reacquire_s", height_reacquire_s, false);
+    parser->parse_config("height_air_temp_c", height_air_temp_c, false);
     parser->parse_config("use_ground", use_ground, false);
     parser->parse_config("ground_height_m", ground_height_m, false);
     parser->parse_config("ground_sigma", ground_sigma, false);

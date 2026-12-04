@@ -179,6 +179,14 @@ struct VioManagerOptions {
   /// back). 0 = never re-acquire.
   double height_reacquire_s = 1.0;
 
+  /// CAIRN: the air's temperature (C) for the barometer's height. Set, the
+  /// height above the first sample is the hypsometric one at it,
+  /// R T / g ln(p0 / p); unset (below -100), the international barometric
+  /// formula's, which assumes the standard atmosphere's 15 C at the ground.
+  /// On a winter night (-8 C) that formula's height is ~9 % long, and with
+  /// it the scale the height anchors.
+  double height_air_temp_c = -273.15;
+
   /// CAIRN: ground-plane prior on the SLAM features. The barometer holds the
   /// camera's height, not the features' depth: in level flight new features
   /// are triangulated with the VIO's own scale and can sit far above the
